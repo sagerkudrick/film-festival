@@ -1,38 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cinema Screenings
 
-## Getting Started
+A small Next.js app for scheduling film screenings in screening rooms. Data is stored in a local SQLite database using `better-sqlite3`.
 
-First, run the development server:
+## Requirements
 
-Run: npm install better-sqlite3 to get sqllite
+- Node.js 20 or newer
+- npm
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Running it
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Install dependencies (this also installs `better-sqlite3`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   If `better-sqlite3` isn't installed, add it with:
 
-## Learn More
+   ```bash
+   npm install better-sqlite3
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Start the development server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/` (**Home**): lists every film with its duration.
+- `/screening` (**Create Screenings**): a form to book a film into a room at a start time. The end time is worked out from the film's length. Existing screenings are listed under each room.
+
+## Project structure
+
+- `app/layout.tsx`: the shared header nav and footer
+- `app/page.tsx`: the home page (film list)
+- `app/screening/page.tsx`: the screening page
+- `components/ScreeningForm.tsx`: the form for adding a screening
+- `components/ScreeningCard.tsx`: the card for one screening
+- `app/cinema.css`: all the app's styling
+- `lib/db`: the SQLite database connection
