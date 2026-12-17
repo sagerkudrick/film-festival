@@ -3,7 +3,8 @@
 -- Films
 INSERT INTO films (title, duration_minutes) VALUES
 ('Pokemon', 60),
-('The Matrix', 120);
+('The Matrix', 120),
+('Blade Runner', 150);
 
 -- Screening Rooms
 INSERT INTO screening_rooms (name, capacity) VALUES
