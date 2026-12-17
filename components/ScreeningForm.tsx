@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 // Helper function for formatting ending time. Given a start time and the duration,
-// we return the formatted date. Used for displaying the preview end time, as well as 
+// we return the formatted date. Used for displaying the preview end time, as well as
 // building the end_time for the database insertion
 function previewEndTime(start: string, minutes: number): string {
     const [date, time] = start.split("T");
@@ -67,67 +67,44 @@ export default function ScreeningForm({
     }
 
     return (
-        <form onSubmit={addScreen} className="flex flex-col gap-2">
+        <form onSubmit={addScreen} className="panel">
+            <div className="form-row">
+                <label className="field">
+                    <span>Film</span>
+                    <select value={filmId} onChange={(e) => setFilmId(e.target.value)} required>
+                        <option value="">Select a movie</option>
+                        {films.map(film => (
+                            <option key={film.id} value={film.id}>{film.title}</option>
+                        ))}
+                    </select>
+                </label>
 
-            <select
-                value={filmId}
-                onChange={(e) => setFilmId(e.target.value)}
-                required
-                className="border rounded px-3 py-2"
-            >
-                <option value="">Select a movie</option>
-                {films.map(film => (
-                        <option key = {film.id} value={film.id}>
-                        {film.title}
-                        </option>
-                    ))}
-            </select>
+                <label className="field">
+                    <span>Room</span>
+                    <select value={roomId} onChange={(e) => setRoomId(e.target.value)} required>
+                        <option value="">Select a room</option>
+                        {rooms.map(room => (
+                            <option key={room.id} value={room.id}>{room.name}</option>
+                        ))}
+                    </select>
+                </label>
 
-            <select
-                    value={roomId}
-                    onChange={(e) => setRoomId(e.target.value)}
-                    required
-                    className="border rounded px-3 py-2"
-            >
-                <option value="">Select a room</option>
-                {
-                    rooms.map(room => (
-                        <option key = {room.id} value={room.id}>
-                            {room.name}
-                        </option>
-                    ))
-                }
-            </select>
+                <label className="field">
+                    <span>Start time</span>
+                    <input
+                        type="datetime-local"
+                        value={startTime}
+                        onChange={(e) => setStartTime(e.target.value)}
+                        required
+                    />
+                </label>
+            </div>
 
-            <label>Start Time</label>
-            <input
-                type="datetime-local"
-                value={startTime}
-                onChange={(e) => setStartTime(e.target.value)}
-                required
-                className="border rounded px-3 py-2"
-            />
+            {endPreview && <p className="hint">Ends at {endPreview}</p>}
+            {error && <p role="alert" className="msg msg-error">{error}</p>}
+            {success && <p className="msg msg-ok">{success}</p>}
 
-            {endPreview && (
-                <p className="text-sm text-gray-600">Ends at {endPreview}</p>
-            )}
-
-            {error && (
-                <p role="alert" className="text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2">
-                    {error}
-                </p>
-            )}
-
-            {success && <p className="text-green-700">{success}</p>}
-
-
-            <button
-                type="submit"
-                className="bg-blue-600 text-white px-4 py-2 rounded"
-            >
-                Add Screening
-            </button>
+            <button type="submit" className="btn">Add screening</button>
         </form>
     );
-
 }
