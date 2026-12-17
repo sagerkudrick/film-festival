@@ -12,7 +12,7 @@ export default function Home() {
         {
           
           films.map((film: any) => (
-            <div>
+            <div key={film.id}>
             <h1>Film: {film.title}</h1>
             <p>Duration: {film.duration_minutes}</p>
             </div>

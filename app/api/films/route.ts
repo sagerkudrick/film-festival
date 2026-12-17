@@ -52,7 +52,7 @@ export async function POST(request: Request) {
         // error; return the error
         catch (error) {
             console.error("Error inserting screening: ", error);
-            return NextResponse.json({error: "Could not add a screening, a screening already exists during this time."})
+            return NextResponse.json({error: "Could not add a screening, a screening already exists during this time."}, {status: 409})
         }
 
 }

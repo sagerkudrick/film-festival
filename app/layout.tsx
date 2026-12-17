@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/dist/client/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +24,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+
+      <body className="min-h-full flex flex-col">
+        
+      <header>
+      <nav className="flex h-24 w-full items-center justify-center border-b">
+        <Link href="/">Home</Link>
+        <Link href="/screening">Create Screenings</Link>
+      </nav>
+      </header>
+
+      <main className="flex min-h-screen flex-col items-center justify-between p-24">
+        {children}
+      </main>
+
+
+        <footer className="flex h-24 w-full items-center justify-center border-t">
+          <p>Sager Kudrick</p>
+        </footer>      
+        </body>
+  
+
     </html>
   );
 }
